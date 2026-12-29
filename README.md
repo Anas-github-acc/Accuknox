@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CNAPP Dashboard
 
-## Getting Started
+A dynamic Cloud-Native Application Protection Platform (CNAPP) dashboard built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, **Zustand**, **Beautiful UI** (`beautifului.dev`), and **21st.dev** component patterns (`21st.dev/inspiration`).
 
-First, run the development server:
+## Features Implemented
 
+1. **Dynamic JSON-Driven Dashboard (`data/dashboard.json`)**
+   - Categories (`CSPM Executive Dashboard`, `CWPP Dashboard:`, `Registry Scan`, `Ticket`) and their widgets are rendered dynamically from structured JSON.
+2. **Add & Remove Widgets Dynamically (Zustand Store)**
+   - Local state management with **Zustand** (`store/useDashboardStore.ts`) + `localStorage` persistence (`cnapp-dashboard-store-v1`).
+   - Click **`+ Add Widget`** (in the top toolbar or inside any category section) to open the slide-over **`Add Widget`** drawer pre-selected to that category.
+   - Enter a **Widget Name** and **Widget Text** to add a new custom widget directly into the selected category.
+3. **Two Ways to Remove Widgets**
+   - Click the **`×`** cross button in the top-right corner of any widget card to remove it from that category.
+   - Or open **`Add Widget`** -> select the category tab (`CSPM`, `CWPP`, `Image`, `Ticket`) -> uncheck any widget -> click **`Confirm`**.
+4. **Global Widget Search**
+   - Use **`Search anything...`** in the top navbar to search across all widgets in all categories (both via the live dropdown directory and filtered dashboard view), locate/jump to widgets, or toggle visibility.
+5. **Design System & Components**
+   - **Beautiful UI (`beautifului.dev`)**: `foundation.css` design tokens, `Button`, `GlideMenu`, `ValuePill`, `Switch`, `SegmentedControl`, `SearchList`.
+   - **21st.dev (`21st.dev`)**: Donut `StatCard` visualization (`Cloud Accounts`, `Cloud Account Risk Assessment`), proportional `PartitionBar` segmented bar (`Image Risk Assessment`, `Image Security Issues`), and slide-over `Sheet` drawer (`AddWidgetDrawer`).
+
+## Steps to Run the Application Locally
+
+### Prerequisites
+- **Node.js** v18.18+ (tested with Node v26)
+- **npm** v9+
+
+### 1. Clone the repository
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone git@github.com:Anas-github-acc/Accuknox.git
+cd Accuknox
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Install dependencies
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Start the development server
+```bash
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 4. Production build (optional)
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+### 5. Lint & Typecheck
+```bash
+npx tsc --noEmit
+npm run lint
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Project Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `data/dashboard.json` — Initial JSON configuration of categories and widgets
+- `types/dashboard.ts` — TypeScript definitions for categories, widgets, and chart segments
+- `store/useDashboardStore.ts` — Zustand store with `persist` middleware
+- `components/dashboard/` — `CnappDashboard`, `TopNavbar`, `DashboardToolbar`, `CategorySection`, `WidgetCard`, `AddWidgetDrawer`
+- `components/widgets/` — `DonutStatCard`, `PartitionBarCard`, `EmptyGraphCard`, `CustomWidgetCard`
+- `components/atoms/` & `components/primitives/` — Beautiful UI registry primitives
+- `app/beautifui/foundation.css` — Beautiful UI theme tokens and utility styles
